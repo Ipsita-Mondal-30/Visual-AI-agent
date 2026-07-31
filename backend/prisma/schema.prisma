@@ -1,0 +1,57 @@
+// Prisma Schema for Visual AI Agent
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String?  @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  activities  Activity[]
+  screenshots Screenshot[]
+
+  @@map("users")
+}
+
+model Activity {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String   // click, scroll, keyboard, tab_change, page_load
+  url       String
+  title     String?
+  element   String?
+  metadata  Json?    // Additional data as JSON
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([type])
+  @@map("activities")
+}
+
+model Screenshot {
+  id            String   @id @default(uuid())
+  userId        String
+  url           String
+  title         String
+  imageUrl      String   // Path or URL to stored image
+  aiDescription String?  @db.Text // AI-generated description
+  metadata      Json?
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("screenshots")
+}
