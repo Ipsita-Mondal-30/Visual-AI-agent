@@ -1,0 +1,29 @@
+{
+  "name": "visual-ai-agent",
+  "version": "1.0.0",
+  "description": "Chrome extension for monitoring browser activity with AI analysis",
+  "private": true,
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "dev": "bash scripts/dev.sh",
+    "backend:dev": "cd backend && npm run dev",
+    "backend:build": "cd backend && npm run build",
+    "extension:dev": "cd extension && npm run dev",
+    "extension:build": "cd extension && npm run build",
+    "prisma:studio": "cd backend && npm run prisma:studio",
+    "prisma:migrate": "cd backend && npm run prisma:migrate"
+  },
+  "keywords": [
+    "chrome-extension",
+    "browser-monitoring",
+    "activity-tracking",
+    "ai-analysis",
+    "gemini-ai"
+  ],
+  "author": "Visual AI Agent Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ipsita-Mondal-30/Visual-AI-agent.git"
+  }
+}
