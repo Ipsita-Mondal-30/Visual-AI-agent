@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import Settings from './components/Settings';
+import Dashboard from './components/Dashboard';
 
 interface Stats {
   totalEvents: number;
   isTracking: boolean;
   apiEnabled: boolean;
 }
+
+type View = 'home' | 'dashboard';
 
 const App: React.FC = () => {
   const [stats, setStats] = useState<Stats>({ 
@@ -14,6 +17,7 @@ const App: React.FC = () => {
     apiEnabled: false 
   });
   const [showSettings, setShowSettings] = useState(false);
+  const [currentView, setCurrentView] = useState<View>('home');
 
   useEffect(() => {
     // Load stats from storage
@@ -52,6 +56,27 @@ const App: React.FC = () => {
   const captureScreenshot = () => {
     chrome.runtime.sendMessage({ type: 'CAPTURE_SCREENSHOT' });
   };
+
+  if (currentView === 'dashboard') {
+    return (
+      <div className="p-6 bg-dark-100 min-h-[600px] w-[450px]">
+        <div className="mb-6 flex items-center justify-between">
+          <button
+            onClick={() => setCurrentView('home')}
+            className="flex items-center text-gray-400 hover:text-white transition-colors"
+          >
+            <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            Back
+          </button>
+          <h1 className="text-xl font-bold">Dashboard</h1>
+          <div className="w-20" /> {/* Spacer for centering */}
+        </div>
+        <Dashboard />
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 bg-dark-100 min-h-[500px]">
@@ -134,6 +159,19 @@ const App: React.FC = () => {
             <li>• Keyboard activity (filtered)</li>
           </ul>
         </div>
+
+        {/* Dashboard Link */}
+        {stats.apiEnabled && (
+          <button
+            onClick={() => setCurrentView('dashboard')}
+            className="w-full px-4 py-3 bg-dark-200 hover:bg-dark-300 rounded-lg border border-accent-100 font-medium transition-colors flex items-center justify-center"
+          >
+            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            View Dashboard
+          </button>
+        )}
 
         {/* Privacy Note */}
         <div className="bg-dark-300 rounded-lg p-3 border border-accent-200">
