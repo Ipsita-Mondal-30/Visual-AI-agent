@@ -1,21 +1,43 @@
 import React, { useState, useEffect } from 'react';
+import Settings from './components/Settings';
 
 interface Stats {
   totalEvents: number;
   isTracking: boolean;
+  apiEnabled: boolean;
 }
 
 const App: React.FC = () => {
-  const [stats, setStats] = useState<Stats>({ totalEvents: 0, isTracking: false });
+  const [stats, setStats] = useState<Stats>({ 
+    totalEvents: 0, 
+    isTracking: false, 
+    apiEnabled: false 
+  });
+  const [showSettings, setShowSettings] = useState(false);
 
   useEffect(() => {
     // Load stats from storage
-    chrome.storage.local.get(['totalEvents', 'isTracking'], (result) => {
+    chrome.storage.local.get(['totalEvents', 'isTracking', 'apiConfig'], (result) => {
       setStats({
         totalEvents: result.totalEvents || 0,
         isTracking: result.isTracking !== undefined ? result.isTracking : true,
+        apiEnabled: result.apiConfig?.enabled || false,
       });
     });
+
+    // Listen for storage changes
+    const handleStorageChange = () => {
+      chrome.storage.local.get(['totalEvents', 'isTracking', 'apiConfig'], (result) => {
+        setStats({
+          totalEvents: result.totalEvents || 0,
+          isTracking: result.isTracking !== undefined ? result.isTracking : true,
+          apiEnabled: result.apiConfig?.enabled || false,
+        });
+      });
+    };
+
+    chrome.storage.onChanged.addListener(handleStorageChange);
+    return () => chrome.storage.onChanged.removeListener(handleStorageChange);
   }, []);
 
   const toggleTracking = () => {
@@ -27,11 +49,28 @@ const App: React.FC = () => {
     chrome.runtime.sendMessage({ type: 'TOGGLE_TRACKING', enabled: newState });
   };
 
+  const captureScreenshot = () => {
+    chrome.runtime.sendMessage({ type: 'CAPTURE_SCREENSHOT' });
+  };
+
   return (
     <div className="p-6 bg-dark-100 min-h-[500px]">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white mb-2">Visual AI Agent</h1>
-        <p className="text-gray-400 text-sm">Browser Activity Monitor</p>
+      {/* Header */}
+      <div className="mb-6 flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-white mb-2">Visual AI Agent</h1>
+          <p className="text-gray-400 text-sm">Browser Activity Monitor</p>
+        </div>
+        <button
+          onClick={() => setShowSettings(true)}
+          className="p-2 hover:bg-dark-200 rounded transition-colors"
+          title="Settings"
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
       </div>
 
       <div className="space-y-4">
@@ -67,6 +106,24 @@ const App: React.FC = () => {
           <p className="text-3xl font-bold text-accent-100">{stats.totalEvents}</p>
         </div>
 
+        {/* Backend Status */}
+        <div className="bg-dark-200 rounded-lg p-4 border border-dark-300">
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-gray-400 text-sm">Backend Connection</p>
+            <span className={`text-xs px-2 py-1 rounded ${
+              stats.apiEnabled ? 'bg-green-500/20 text-green-400' : 'bg-gray-500/20 text-gray-400'
+            }`}>
+              {stats.apiEnabled ? 'Connected' : 'Disabled'}
+            </span>
+          </div>
+          <button
+            onClick={captureScreenshot}
+            className="w-full mt-2 px-4 py-2 bg-accent-100 hover:bg-accent-200 rounded font-medium transition-colors"
+          >
+            📸 Capture Screenshot
+          </button>
+        </div>
+
         {/* Info Card */}
         <div className="bg-dark-200 rounded-lg p-4 border border-dark-300">
           <h3 className="text-sm font-semibold mb-2">What's Being Tracked?</h3>
@@ -85,6 +142,9 @@ const App: React.FC = () => {
           </p>
         </div>
       </div>
+
+      {/* Settings Modal */}
+      {showSettings && <Settings onClose={() => setShowSettings(false)} />}
     </div>
   );
 };
