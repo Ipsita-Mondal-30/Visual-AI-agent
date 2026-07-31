@@ -6,7 +6,7 @@ A Chrome browser extension that monitors browser activity (with user permission)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-20+-green)
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -22,7 +22,7 @@ A Chrome browser extension that monitors browser activity (with user permission)
 - [Future Improvements](#future-improvements)
 - [License](#license)
 
-## 🎯 Overview
+##  Overview
 
 Visual AI Agent is a comprehensive browser activity monitoring system that uses artificial intelligence to analyze and summarize your browsing patterns. It captures interactions, takes periodic screenshots, and generates intelligent insights about your browsing behavior.
 
@@ -33,7 +33,7 @@ Visual AI Agent is a comprehensive browser activity monitoring system that uses 
 3. **AI Analysis** - Generates intelligent summaries using Gemini Vision API
 4. **Database** - Stores user activities and screenshots with metadata
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -61,37 +61,37 @@ Visual AI Agent is a comprehensive browser activity monitoring system that uses 
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## ✨ Features
+##  Features
 
 ### Activity Tracking
-- ✅ Detects active browser tab changes
-- ✅ Tracks visited URLs and page titles
-- ✅ Monitors mouse clicks (non-sensitive elements only)
-- ✅ Tracks scrolling behavior
-- ✅ Records keyboard interactions (special keys only)
-- ✅ Batch processing every 5 seconds for efficiency
+-  Detects active browser tab changes
+-  Tracks visited URLs and page titles
+-  Monitors mouse clicks (non-sensitive elements only)
+-  Tracks scrolling behavior
+-  Records keyboard interactions (special keys only)
+-  Batch processing every 5 seconds for efficiency
 
 ### Screenshot Capture
-- ✅ Captures visible tab screenshots on-demand
-- ✅ Stores screenshots securely
-- ✅ AI-powered screenshot analysis
-- ✅ Automatic description generation
+-  Captures visible tab screenshots on-demand
+- Stores screenshots securely
+- AI-powered screenshot analysis
+-  Automatic description generation
 
 ### AI Analysis
-- ✅ Gemini Vision API integration
-- ✅ Screenshot content analysis
-- ✅ Activity pattern recognition
-- ✅ Intelligent browsing summaries
-- ✅ Privacy-focused insights
+-  Gemini Vision API integration
+-  Screenshot content analysis
+-  Activity pattern recognition
+-  Intelligent browsing summaries
+-  Privacy-focused insights
 
 ### Privacy & Security
-- 🔒 Never captures passwords or credit card information
-- 🔒 Filters sensitive input fields automatically
-- 🔒 JWT authentication for API
-- 🔒 CORS protection
-- 🔒 Input validation and sanitization
+-  Never captures passwords or credit card information
+-  Filters sensitive input fields automatically
+-  JWT authentication for API
+-  CORS protection
+-  Input validation and sanitization
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 ### Frontend (Chrome Extension)
 - **Manifest V3** - Latest Chrome extension standard
@@ -111,7 +111,7 @@ Visual AI Agent is a comprehensive browser activity monitoring system that uses 
 - **Google Gemini Vision API** - Image and activity analysis
 - Alternative: **OpenAI Vision API**
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 visual-ai-agent/
@@ -141,7 +141,7 @@ visual-ai-agent/
 └── README.md                 # This file
 ```
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 
@@ -341,7 +341,7 @@ Get AI-generated activity summary
 }
 ```
 
-## 🔒 Security & Privacy
+##  Security & Privacy
 
 ### What We Track
 - Page URLs and titles
@@ -412,7 +412,7 @@ npm run build
 # Output in extension/dist/
 ```
 
-## ⚠️ Limitations
+##  Limitations
 
 1. **Chrome Only**: Currently only supports Chrome/Chromium browsers
 2. **Local Backend**: Requires running backend server locally
@@ -421,7 +421,7 @@ npm run build
 5. **Real-time Analysis**: Screenshot analysis happens asynchronously
 6. **No Multi-User Auth**: Basic user system, no login/signup UI yet
 
-## 🚀 Future Improvements
+##  Future Improvements
 
 ### Planned Features
 - [ ] Firefox extension support
@@ -446,18 +446,15 @@ npm run build
 - [ ] Docker containerization
 - [ ] Kubernetes deployment configs
 
-## 📄 License
+##  License
 
 MIT License - feel free to use this project for personal or commercial purposes.
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-## 📧 Contact
+## Contact
 
 For questions or feedback, please open an issue on GitHub.
 
----
-
-**Built with ❤️ using TypeScript, React, and AI**
