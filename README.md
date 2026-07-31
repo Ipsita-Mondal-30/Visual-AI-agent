@@ -1,4 +1,4 @@
-# Visual AI Agent 🤖
+# Visual AI Agent 
 
 A Chrome browser extension that monitors browser activity (with user permission), captures browser interactions, sends activity data to a backend API, stores it in a database, and provides AI-based summaries of user activity.
 

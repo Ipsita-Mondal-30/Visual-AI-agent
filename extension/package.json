@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Chrome extension for monitoring browser activity with AI analysis",
   "scripts": {
-    "build": "webpack --mode production",
-    "dev": "webpack --mode development --watch",
+    "build": "node init && webpack --mode production",
+    "dev": "node init && webpack --mode development --watch",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
